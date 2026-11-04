@@ -4,7 +4,11 @@ defaults:
   - _self_  # 确保当前配置覆盖默认值
 
 testing:
+  # Place the released checkpoint at this path.
+  # The checkpoint architecture must match configs/best.yaml.
   checkpoint: weights/wpmnet_best_model.pth
+  # Per-image predictions and metrics are written here by test.py.
+  output_csv: outputs/test_predictions.csv
   metrics:
     regression:
       - mae

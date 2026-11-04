@@ -1,3 +1,5 @@
+import argparse
+
 import cv2
 import numpy as np
 from scipy.ndimage import binary_dilation
@@ -64,4 +66,13 @@ def process_depth_image(png_path):
     cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    process_depth_image("/media/xpg/Part1/pen23/2023-07-22/Depth/512406082346400.png")
+    parser = argparse.ArgumentParser(
+        description="Fill depth holes and save 16-bit and visualization outputs."
+    )
+    parser.add_argument(
+        "--image",
+        default="data/700x700/val/depth/512406082346400.png",
+        help="Path to the input depth image.",
+    )
+    args = parser.parse_args()
+    process_depth_image(args.image)

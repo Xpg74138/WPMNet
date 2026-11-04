@@ -1,4 +1,5 @@
 import os
+import json
 import torch
 import hydra
 from omegaconf import DictConfig, OmegaConf
@@ -107,10 +108,19 @@ def test(cfg: DictConfig):
     trueL=np.array(ground_truth["regression"].squeeze())
     preL=np.array(predictions["regression"].squeeze())
     df = pd.DataFrame({
-        'True Label': trueL,
-        'Predicted Label': preL
+        'true_weight': trueL,
+        'pred_weight': preL
     })
-    #df.to_excel('/mnt/bc8f2e4d-b1c3-4772-8cbb-68d7a51e2523/xpg/TrainFramework/prediction_results.xlsx', index=False)
+    df['weight_error'] = df['pred_weight'] - df['true_weight']
+    df['abs_error'] = df['weight_error'].abs()
+
+    if 'classification' in predictions and 'classification' in ground_truth:
+        class_names = list(cfg.data.class_names)
+        true_ids = ground_truth['classification'].view(-1).long().cpu()
+        pred_ids = predictions['classification'].argmax(dim=1).cpu()
+        df['true_posture'] = [class_names[int(i)] for i in true_ids]
+        df['pred_posture'] = [class_names[int(i)] for i in pred_ids]
+
     metrics = metrics_calculator.compute_all(predictions, ground_truth)
 
     print("\n=== Test Metrics ===")
@@ -118,6 +128,17 @@ def test(cfg: DictConfig):
         print(f"[{task_type}]")
         for name, value in metric_dict.items():
             print(f"  {name}: {value:.4f}")
+
+    output_csv = cfg.testing.get("output_csv", None)
+    if output_csv:
+        output_path = Path(output_csv)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(output_path, index=False)
+        metrics_path = output_path.with_name("test_metrics.json")
+        with open(metrics_path, "w", encoding="utf-8") as handle:
+            json.dump(metrics, handle, indent=2)
+        print(f"\nPredictions saved to: {output_path}")
+        print(f"Metrics saved to: {metrics_path}")
 
 if __name__ == "__main__":
     test()

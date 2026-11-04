@@ -32,6 +32,8 @@ model:
     weights: ""
 
 data:
+  # Expected split files: data/700x700/{train,val,test}.txt
+  # Each line: rgb_path,depth_path,weight_kg,posture_name
   _target_: src.core.builder.build_dataset
   img_size: 224
   class_names:

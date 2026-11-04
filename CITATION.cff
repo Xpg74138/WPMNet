@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article."
+title: "WPMNet: Weight-posture joint modeling for body weight estimation of unconstrained pigs"
+abstract: "Official implementation of WPMNet, a weight-posture joint modeling framework for non-contact pig body weight estimation from paired RGB-D images."
+type: software
+authors:
+  - family-names: Xin
+    given-names: Peiguang
+  - family-names: Wang
+    given-names: Hao
+    orcid: "https://orcid.org/0000-0002-2347-1492"
+  - family-names: Ma
+    given-names: Juncheng
+  - family-names: Liang
+    given-names: Chao
+    orcid: "https://orcid.org/0000-0001-9922-2612"
+  - family-names: Ma
+    given-names: Haoyan
+  - family-names: Wang
+    given-names: Chaoyuan
+  - family-names: Cao
+    given-names: Jingguan
+  - family-names: Yang
+    given-names: Peipei
+    orcid: "https://orcid.org/0000-0002-1106-7062"
+repository-code: "https://github.com/Xpg74138/WPMNet"
+url: "https://doi.org/10.1016/j.atech.2026.102679"
+identifiers:
+  - type: doi
+    value: "10.1016/j.atech.2026.102679"
+    description: "Published article"
+related-identifiers:
+  - type: doi
+    value: "10.7910/DVN/AZ5IBM"
+    description: "Pigs_weight dataset (Harvard Dataverse)"
+    relation-type: IsSupplementedBy
+date-released: "2026-10-28"
+preferred-citation:
+  type: article
+  title: "Weight-posture joint modeling for body weight estimation of unconstrained pigs"
+  authors:
+    - family-names: Xin
+      given-names: Peiguang
+    - family-names: Wang
+      given-names: Hao
+      orcid: "https://orcid.org/0000-0002-2347-1492"
+    - family-names: Ma
+      given-names: Juncheng
+    - family-names: Liang
+      given-names: Chao
+      orcid: "https://orcid.org/0000-0001-9922-2612"
+    - family-names: Ma
+      given-names: Haoyan
+    - family-names: Wang
+      given-names: Chaoyuan
+    - family-names: Cao
+      given-names: Jingguan
+    - family-names: Yang
+      given-names: Peipei
+      orcid: "https://orcid.org/0000-0002-1106-7062"
+  journal: "Smart Agricultural Technology"
+  volume: 15
+  start: 102679
+  end: 102679
+  year: 2026
+  doi: "10.1016/j.atech.2026.102679"

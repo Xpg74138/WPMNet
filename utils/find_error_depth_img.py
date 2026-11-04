@@ -1,4 +1,6 @@
+import argparse
 import os
+
 import numpy as np
 import imageio
 
@@ -44,6 +46,15 @@ def check_images_in_folder(folder_path, threshold=0.3):
             if check_zero_values(file_path, threshold):
                 print(f"图像 '{filename}' 中0值的比例超过了阈值。")
 
-# 示例使用：输入文件夹路径并检查
-folder_path = "/mnt/16c3c2a1-8fd2-4e6b-95ba-07a11683b744/data/700x700/val/depth"  # 修改为你的图像文件夹路径
-check_images_in_folder(folder_path, threshold=0.1)  # 0.3是0值比例的阈值
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Report depth images whose zero-pixel ratio exceeds a threshold."
+    )
+    parser.add_argument(
+        "--folder",
+        default="data/700x700/val/depth",
+        help="Directory containing depth images.",
+    )
+    parser.add_argument("--threshold", type=float, default=0.1)
+    args = parser.parse_args()
+    check_images_in_folder(args.folder, threshold=args.threshold)

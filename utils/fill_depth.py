@@ -1,3 +1,6 @@
+import argparse
+from pathlib import Path
+
 import numpy as np
 import scipy.interpolate
 import matplotlib.pyplot as plt
@@ -38,26 +41,42 @@ def bicubic_interpolation(depth_image):
 
     return grid_z
 
-depth_image = imageio.imread('/mnt/16c3c2a1-8fd2-4e6b-95ba-07a11683b744/data/700x700/val/depth/936117834228700.png')  # 读取你的深度图像文件
+def main():
+    parser = argparse.ArgumentParser(
+        description="Fill holes in a depth image with cubic interpolation."
+    )
+    parser.add_argument(
+        "--image",
+        type=Path,
+        default=Path("data/700x700/val/depth/936117834228700.png"),
+        help="Path to the input depth image.",
+    )
+    args = parser.parse_args()
 
-# 使用双三次插值补全深度图像
-depth_filled = bicubic_interpolation(depth_image)
+    depth_image = imageio.imread(args.image)
 
-# 创建左右对比图
-fig, axes = plt.subplots(1, 2, figsize=(12, 6))
+    # 使用双三次插值补全深度图像
+    depth_filled = bicubic_interpolation(depth_image)
 
-# 显示原始带有空洞的深度图像
-im0 = axes[0].imshow(depth_image, cmap='gray')
-axes[0].set_title("Original Depth Image with Holes (0 values)")
+    # 创建左右对比图
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6))
 
-# 显示补全后的深度图像
-im1 = axes[1].imshow(depth_filled, cmap='gray')
-axes[1].set_title("Depth Image after Bicubic Interpolation")
+    # 显示原始带有空洞的深度图像
+    im0 = axes[0].imshow(depth_image, cmap='gray')
+    axes[0].set_title("Original Depth Image with Holes (0 values)")
 
-# 添加颜色条
-fig.colorbar(im0, ax=axes[0], orientation='vertical')
-fig.colorbar(im1, ax=axes[1], orientation='vertical')
+    # 显示补全后的深度图像
+    im1 = axes[1].imshow(depth_filled, cmap='gray')
+    axes[1].set_title("Depth Image after Bicubic Interpolation")
 
-# 调整布局并显示
-plt.tight_layout()
-plt.show()
+    # 添加颜色条
+    fig.colorbar(im0, ax=axes[0], orientation='vertical')
+    fig.colorbar(im1, ax=axes[1], orientation='vertical')
+
+    # 调整布局并显示
+    plt.tight_layout()
+    plt.show()
+
+
+if __name__ == "__main__":
+    main()

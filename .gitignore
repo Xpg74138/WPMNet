@@ -16,3 +16,8 @@ __pycache__/
 /configs/*
 !/configs/best.yaml
 !/configs/test_config.yaml
+/update*
+
+# Large local artifacts (download separately)
+/weights/
+/data/700x700/
