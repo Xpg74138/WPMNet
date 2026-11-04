@@ -77,7 +77,7 @@ conda create -n wpmnet python=3.11 -y
 conda activate wpmnet
 pip install -r requirements.txt
 
-# 2) Request access to the dataset on Harvard Dataverse, then download:
+# 2) Request access on Harvard Dataverse, then download:
 #    Pigs_weight.7z.001 ... Pigs_weight.7z.010
 #    train.txt, val.txt, test.txt
 #    Extract the archives into data/700x700/.
@@ -109,19 +109,7 @@ DOI: [10.7910/DVN/AZ5IBM](https://doi.org/10.7910/DVN/AZ5IBM)
 
 It contains RGB-D image pairs from 147 pigs covering standing, abdominal lying, and lateral lying postures. The dataset is released under CC0 1.0 and is not redistributed in this repository; please follow the access instructions on the Dataverse page.
 
-If you use the dataset, please cite it:
-
-```bibtex
-@misc{xin2024pigsw,
-  title     = {Pigs_weight},
-  author    = {Xin, Peiguang},
-  year      = {2024},
-  publisher = {Harvard Dataverse},
-  doi       = {10.7910/DVN/AZ5IBM}
-}
-```
-
-The Dataverse record contains 10 multi-volume archives (`Pigs_weight.7z.001` ... `Pigs_weight.7z.010`) plus `train.txt`, `val.txt`, and `test.txt`. Download all parts, then extract from the directory containing them:
+The dataset archive contains 10 multi-volume parts (`Pigs_weight.7z.001` ... `Pigs_weight.7z.010`) plus `train.txt`, `val.txt`, and `test.txt`. Download all parts, then extract from the directory containing them:
 
 ```bash
 7z x Pigs_weight.7z.001 -odata/700x700
@@ -174,8 +162,8 @@ where `posture_name` is one of `standing`, `lyingonstomach`, or `lyingonside`. S
 
 Pretrained weights are available from Baidu Netdisk:
 
-链接: https://pan.baidu.com/s/1PBvG9Uh4JY7ihBHErcUEbg?pwd=uq8a<br>
-提取码: uq8a
+Link: https://pan.baidu.com/s/1PBvG9Uh4JY7ihBHErcUEbg?pwd=uq8a<br>
+code: uq8a
 
 Place the released checkpoint here:
 
@@ -341,7 +329,7 @@ The paper reports R² = 0.759 and MAPE = 7.122% for WPMNet on the posture-divers
 
 ## Reproducibility notes
 
-- Request access to the Harvard Dataverse record and download all 10 archive parts plus `train.txt`, `val.txt`, and `test.txt`.
+- Obtain the dataset as described in the paper and download all 10 archive parts plus `train.txt`, `val.txt`, and `test.txt`.
 - Run `scripts/rewrite_split_paths.py` if the released split files contain absolute paths.
 - The public config uses `seed: 20`, 100 epochs, batch size 64 per process, and DDP. Bitwise reproduction is not guaranteed because of GPU nondeterminism and random augmentation.
 - Training requires a running MLflow server; testing does not.
@@ -361,7 +349,7 @@ The paper reports R² = 0.759 and MAPE = 7.122% for WPMNet on the posture-divers
 
 ## Citation
 
-If you use this code or the released checkpoint, please cite the paper:
+If you use this code, the released checkpoint, or the dataset, please cite the paper:
 
 ```bibtex
 @article{xin2026weight,
@@ -380,7 +368,7 @@ A machine-readable citation is available in `CITATION.cff`.
 
 ## License
 
-The published article is available under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. If you use this code or the released model, please cite the paper above.
+The published article is available under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. If you use this code, the released model, or the dataset, please cite the paper above.
 
 ## Contact
 
